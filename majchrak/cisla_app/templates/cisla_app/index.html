@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cisla</title>
+    <link rel="stylesheet" href="{% static 'cisla_app/cisla_app.css' %}">
+</head>
+<body>
+    <h1>Čísla app</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label for="A">A:</label>
+        <input type="number" id="A" name="A">
+        <label for="B">B:</label>
+        <input type="number" id="B" name="B">
+        <input type="submit" id="submit" value="OK">
+    </form>
+    <h2>{{vysledok}}</h2>
+</body>
+</html>

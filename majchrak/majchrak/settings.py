@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'majchrak',
     'aplikacia',
     'kalkulacka',
+    'cisla_app',
 ]
 
 MIDDLEWARE = [

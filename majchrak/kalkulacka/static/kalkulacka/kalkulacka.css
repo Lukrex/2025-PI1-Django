@@ -1,0 +1,31 @@
+html {
+    background-color: rgb(135, 191, 255);
+    display: flex;
+    justify-content: center;
+}
+h1 {
+    color: blue;
+}
+input[type="submit"] {
+    font-size:1.5rem;
+    border: 3px blue dashed;
+}
+input[type="text"], select{
+  padding:10px 12px;
+  font-size:1rem;
+  border:1px solid #e6e9ef;
+  border-radius:8px;
+  min-width:110px;
+  outline:none;
+  transition:box-shadow .12s ease, border-color .12s ease, transform .06s ease;
+}
+h2 {
+    color: rgb(33, 0, 180);
+    font-size: 5rem;
+    text-align: center;
+    margin-top: 1.8rem;
+    margin-bottom: 1rem;
+}
+img {
+    width: 100%;
+}
