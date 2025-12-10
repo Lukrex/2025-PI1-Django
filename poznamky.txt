@@ -73,3 +73,70 @@
     </head>
 -obrazok vlozit:
 <img src={% static 'kalkulacka/calc.png' %}>
+
+
+
+
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciferný súčet</title>
+</head>
+<body>
+    <h1>Ciferný súčet</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label for="cifsucet">Zadaj číslo: </label>
+        <input name="cifsucet" id="cifsucet">
+        <input type="submit" value="Vypočítaj">
+    </form>
+	<h2>{{sucet}}</h2>
+</body>
+</html>
+
+from django.shortcuts import render
+def index(request):
+    cislo = ""
+    sucet = 0
+    if request.method == "POST":
+        cislo = int(request.POST['cifsucet'])
+        for i in str(cislo):
+            sucet += int(i)
+    return render(request, "cifsucet/index.html", {"sucet": sucet})
+
+
+
+10. models.py
+´´´
+from django.db import models
+
+class Osoba(models.Model):
+    meno = models.CharField(max_length=100)
+    priezvisko = models.CharField(max_length=100)
+    vek = models.IntegerField()
+    datum = models.DateField()
+    email = models.EmailField()
+    muz = models.BooleanField()
+
+    def __str__(self):
+        return f"{self.meno} {self.priezvisko}"
+´´´
+
+12. vytvorenie štruktúry databázy podľa modelov:
+python manage.py makemigrations
+python manage.py migrate
+
+13. vytvorenie prvého užívateľa do admin rozhrania
+python manage.py createsuperuser
+
+14. zahrnutie aplikacie do admin panela (admin.py)
+´´´
+from django.contrib import admin
+from .models import Osoba
+
+admin.site.register(Osoba)
+´´´
